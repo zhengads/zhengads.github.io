@@ -1,5 +1,5 @@
 baseURL = 'https://zhengads.github.io/'
-title = '页边手记'
+title = '郑铭梁 · Zheng Mingliang'
 timeZone = 'Asia/Shanghai'
 defaultContentLanguage = 'zh-cn'
 hasCJKLanguage = true
@@ -10,7 +10,7 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
   author = 'Zheng Mingliang'
-  description = 'Zheng Mingliang 的个人博客，收录对论文和文章的阅读笔记，以及项目与日常生活中的随笔。'
+  description = '郑铭梁的个人主页。新加坡国立大学 AI for Science 硕士在读，武汉大学药学本科。关注语言模型、智能体协作与评测。'
 
 [outputs]
   home = ['html', 'rss']

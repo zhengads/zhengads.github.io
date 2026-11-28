@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 132" width="432" height="264" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+  <title id="title">IMDb test perplexity across four language models</title>
+  <desc id="desc">Language modeling on the same 248,158 IMDb test tokens. Lower perplexity means better next-token predictions in this experiment. Interpolated trigram 415.4, RNN 147.6, LSTM 182.2, causal Transformer 133.2. Neural models used random initial embeddings, one seed and five training epochs.</desc>
+  <metadata>{"source": "https://github.com/zhengads/Comparing-SLMs/blob/2eb6e2df580cb2f4762938373ed6cc508fc7a0a5/reference_results/language_models.csv", "experiment": "Part I: architecture comparison", "split": "test", "metric": "perplexity", "aggregation": "reported measurements, no averaging", "neural_seed": 4213, "evaluated_tokens": 248158, "data": {"ngram": 415.3764429146628, "rnn_random": 147.62610970730034, "lstm_random": 182.1725864644145, "transformer_random": 133.2388217542895}}</metadata>
+  <rect width="216" height="132" fill="#edf3f7" />
+  <text x="11" y="20" font-size="13.3" font-weight="700" fill="#203b54">IMDb test perplexity</text>
+  <text x="11" y="33" font-size="9" fill="#425a70">Lower is better</text>
+  <line x1="73" x2="73" y1="41" y2="123" stroke="#acbcc8" stroke-width="0.8" />
+  <g data-model="ngram" data-perplexity="415.3764429146628">
+    <text x="11" y="54" font-size="9.2" fill="#203b54">Trigram</text>
+    <rect x="73" y="47" width="98.99439" height="8" rx="1.3" fill="#839aaf" />
+    <text x="175.99" y="54" font-size="9.4" font-weight="600" fill="#203b54">415.4</text>
+  </g>
+  <g data-model="rnn_random" data-perplexity="147.62610970730034">
+    <text x="11" y="76" font-size="9.2" fill="#203b54">RNN</text>
+    <rect x="73" y="69" width="35.18292" height="8" rx="1.3" fill="#839aaf" />
+    <text x="112.18" y="76" font-size="9.4" font-weight="600" fill="#203b54">147.6</text>
+  </g>
+  <g data-model="lstm_random" data-perplexity="182.1725864644145">
+    <text x="11" y="98" font-size="9.2" fill="#203b54">LSTM</text>
+    <rect x="73" y="91" width="43.41619" height="8" rx="1.3" fill="#839aaf" />
+    <text x="120.42" y="98" font-size="9.4" font-weight="600" fill="#203b54">182.2</text>
+  </g>
+  <g data-model="transformer_random" data-perplexity="133.2388217542895">
+    <text x="11" y="120" font-size="9.2" fill="#203b54">Transformer</text>
+    <rect x="73" y="113" width="31.75408" height="8" rx="1.3" fill="#27577c" />
+    <text x="108.75" y="120" font-size="9.4" font-weight="600" fill="#203b54">133.2</text>
+  </g>
+</svg>

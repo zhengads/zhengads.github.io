@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="inside wrap">
+  <header class="writing-head">
+    <div class="page-head"><a class="crumb" href="{{ site.Home.RelPermalink }}">个人主页</a><h1>{{ .Title }}</h1><p>读到一篇值得回味的文章，我想把自己的理解写下来。这里也留给做项目时的发现，和日常生活里的想法。</p></div>
+    <figure><img src="{{ (resources.Get "reading-art.webp").RelPermalink }}" width="1440" height="1079" alt="木版画中的两册书。"><figcaption><a href="https://www.metmuseum.org/art/collection/search/54838"><cite lang="en">Books</cite> · 大都会艺术博物馆藏</a></figcaption></figure>
+  </header>
+  <div class="writing-sections">
+    {{ range slice "reading" "blog" }}{{ with site.GetPage . }}
+    <section><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p></section>
+    {{ end }}{{ end }}
+  </div>
+  {{ $posts := where site.RegularPages "Section" "in" (slice "reading" "blog") }}
+  {{ with $posts }}
+  <section class="writing-latest"><h2>最近更新</h2>{{ partial "entries.html" (dict "pages" (first 6 .ByDate.Reverse) "showSection" true) }}</section>
+  {{ else }}
+  <p class="writing-status">还没有发布文章。可以通过 <a href="{{ "index.xml" | relURL }}">RSS 订阅</a>之后的更新。</p>
+  {{ end }}
+</div>
+{{ end }}
