@@ -7,7 +7,7 @@
         <p class="latin-name" lang="en">{{ site.Params.author }}</p>
       </div>
       <div class="profile-copy">{{ .Content }}</div>
-      <a class="profile-handle" href="https://github.com/zhengads">GitHub @zhengads</a>
+      <a class="profile-handle" href="https://github.com/zhengads"><strong>GitHub</strong> <span>@zhengads</span></a>
     </div>
     {{ with resources.Get "shinchan-notebook.webp" }}
     <img class="hero-art" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high">
