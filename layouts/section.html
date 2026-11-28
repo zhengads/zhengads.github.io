@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="inside wrap">
+  <header class="page-head"><a class="crumb" href="{{ site.Home.RelPermalink }}">页边手记</a>
+    <h1>{{ .Title }}</h1><p>{{ .Description }}</p>
+  </header>
+  {{ if .RegularPages }}
+  {{ range .RegularPages.ByDate.Reverse.GroupByDate "2006" }}
+  <section class="year"><h2>{{ .Key }}</h2>{{ partial "entries.html" (dict "pages" .Pages "showSection" false) }}</section>
+  {{ end }}
+  {{ else }}
+  <section class="empty"><span class="page-mark" aria-hidden="true"></span>
+    <div><h2>{{ if eq .Section "reading" }}第一篇阅读笔记尚未发布{{ else }}第一篇博客尚未发布{{ end }}</h2>
+    <p>你可以通过 <a href="{{ "index.xml" | relURL }}">RSS 订阅</a>接收之后的更新。</p></div>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

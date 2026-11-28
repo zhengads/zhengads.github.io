@@ -1,0 +1,17 @@
+baseURL = 'https://zhengads.github.io/'
+title = '页边手记'
+timeZone = 'Asia/Shanghai'
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+disableKinds = ['taxonomy', 'term']
+
+[languages.zh-cn]
+  locale = 'zh-CN'
+
+[params]
+  author = 'Zheng Mingliang'
+  description = 'Zheng Mingliang 的个人博客，收录对论文和文章的阅读笔记，以及项目与日常生活中的随笔。'
+
+[outputs]
+  home = ['html', 'rss']
+  section = ['html']

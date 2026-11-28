@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.author }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ or .Description site.Params.description }}">
+  <meta name="theme-color" content="#f9f9f5">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} · {{ site.Params.author }}{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ or .Description site.Params.description }}">
+  <meta property="og:type" content="{{ if and .IsPage (in (slice "reading" "blog") .Section) }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ (resources.Get "reading-art.webp").Permalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | relURL }}">
+  {{ with resources.Get "site.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead wrap">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="zhengads 的页边手记，首页"><span class="imprint" aria-hidden="true">z</span><span>zhengads</span></a>
+    <nav aria-label="主导航">
+      {{ range slice (dict "path" "/reading/" "text" "阅读笔记") (dict "path" "/blog/" "text" "日常博客") (dict "path" "/about/" "text" "关于") }}
+        <a href="{{ .path | relURL }}"{{ if eq $.RelPermalink .path }} aria-current="page"{{ else if hasPrefix $.RelPermalink .path }} aria-current="location"{{ end }}>{{ .text }}</a>
+      {{ end }}
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+  <footer class="footer wrap">
+    <span>页边手记 <span class="dot">·</span> {{ site.Params.author }}</span>
+    <div><a href="https://github.com/zhengads">GitHub</a><a href="{{ "index.xml" | relURL }}">RSS 订阅</a></div>
+  </footer>
+</body>
+</html>
