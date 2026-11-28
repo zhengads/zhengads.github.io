@@ -1,9 +1,9 @@
 const navigation = document.querySelector(".main-nav");
 const header = document.querySelector(".site-header");
-const sections = Array.from(navigation.querySelectorAll("a"), link => {
+const sections = Array.from(navigation.querySelectorAll('a[href*="#"]'), link => {
   const section = document.getElementById(link.hash.slice(1));
   return { link, section };
-});
+}).filter(({ section }) => section);
 
 let requestedHash = location.hash;
 let reachedTarget = false;
@@ -57,7 +57,7 @@ function trackTarget(hash) {
 }
 
 navigation.addEventListener("click", event => {
-  const link = event.target.closest("a");
+  const link = event.target.closest('a[href*="#"]');
   if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) trackTarget(link.hash);
 });
 addEventListener("hashchange", () => trackTarget(location.hash));

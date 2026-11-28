@@ -1,0 +1,31 @@
+{{ define "page-head" }}
+  {{ with resources.Get "cv.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ end }}
+{{ define "main" }}
+<div class="cv-page wrap">
+  <div class="cv-toolbar">
+    <a class="crumb" href="{{ site.Home.RelPermalink }}#intro">返回个人主页</a>
+    {{ with .Resources.Get "research-cv.pdf" }}<a class="minor-link" href="{{ .RelPermalink }}">查看单页 PDF</a>{{ end }}
+  </div>
+  <article class="cv-sheet" lang="en" aria-label="Research CV">
+    <header class="cv-identity">
+      <h1>{{ site.Params.author }}</h1>
+      <p>{{ .Params.location }}{{ with .Params.email }}<span> · </span><a href="mailto:{{ . }}">{{ . }}</a>{{ end }}{{ with .Params.phone }}<span> · </span>{{ . }}{{ end }}</p>
+    </header>
+    {{ range .Params.sections }}
+    <section class="cv-section">
+      <h2>{{ .title }}</h2>
+      {{ range .entries }}
+      <div class="cv-entry">
+        <div class="cv-entry-heading"><h3>{{ .title }}</h3><p>{{ .dates }}</p></div>
+        {{ with .detail }}<p class="cv-detail">{{ . | markdownify }}</p>{{ end }}
+        {{ with .bullets }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      </div>
+      {{ end }}
+      {{ with .skills }}<dl class="cv-skills">{{ range . }}<dt>{{ .area }}</dt><dd>{{ .tools }}</dd>{{ end }}</dl>{{ end }}
+      {{ with .awards }}<ul class="cv-awards">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    </section>
+    {{ end }}
+  </article>
+</div>
+{{ end }}

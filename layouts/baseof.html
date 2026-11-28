@@ -27,12 +27,13 @@
   <header class="site-header">
     <div class="masthead wrap">
       <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="郑铭梁的个人主页">zhengads</a>
-      <nav class="main-nav" aria-label="首页章节导航">
+      <nav class="main-nav" aria-label="主导航">
         <a href="{{ site.Home.RelPermalink }}#intro">简介</a>
         <a href="{{ site.Home.RelPermalink }}#research">研究兴趣</a>
         <a href="{{ site.Home.RelPermalink }}#projects">项目</a>
         <a href="{{ site.Home.RelPermalink }}#tools">其他</a>
         <a href="{{ site.Home.RelPermalink }}#blog" lang="en">Blog</a>
+        <a class="nav-cv" href="{{ "cv/" | relURL }}" aria-label="CV，个人简历"{{ if eq .RelPermalink ("cv/" | relURL) }} aria-current="page"{{ end }}><span lang="en">CV</span></a>
       </nav>
     </div>
   </header>
