@@ -1,12 +1,13 @@
 {{ define "main" }}
+{{ $category := partial "post-category.html" . }}
 <article class="article wrap">
   <header class="page-head">
-    <a class="crumb" href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>
+    <a class="crumb" href="{{ $category.RelPermalink }}">{{ $category.Title }}</a>
     <h1>{{ .Title }}</h1>
     <p class="post-meta">{{ site.Params.author }}<span class="dot">·</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time></p>
     {{ with .Params.source_url }}<div class="source"><span>阅读原文</span><a href="{{ . }}">{{ $.Params.source_title | default . }}</a></div>{{ end }}
   </header>
   <div class="prose">{{ .Content }}</div>
-  <p class="article-back"><a class="quiet-link" href="{{ .CurrentSection.RelPermalink }}">返回{{ .CurrentSection.Title }}</a></p>
+  <p class="article-back"><a class="quiet-link" href="{{ $category.RelPermalink }}">返回{{ $category.Title }}</a></p>
 </article>
 {{ end }}

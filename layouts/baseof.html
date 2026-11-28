@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }} | 个人主页{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ or .Description site.Params.description }}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fffdf7">
   <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} | 个人主页{{ else }}{{ .Title }}{{ end }}">
   <meta property="og:description" content="{{ or .Description site.Params.description }}">
   <meta property="og:type" content="{{ if and .IsPage (in (slice "reading" "blog") .Section) }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  {{ if or (eq .Layout "writing") (in (slice "reading" "blog") .Section) }}
+  {{ if .IsHome }}
+  <meta property="og:image" content="{{ (resources.Get "shinchan-notebook.webp").Permalink }}">
+  {{ else if in (slice "reading" "blog" "journal") .Section }}
   <meta property="og:image" content="{{ (resources.Get "reading-art.webp").Permalink }}">
   {{ end }}
   <link rel="canonical" href="{{ .Permalink }}">
@@ -20,18 +22,48 @@
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
-  <header class="masthead wrap">
-    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="郑铭梁的个人主页">zhengads</a>
-    <nav aria-label="主导航">
-      <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>简介</a>
-      <a href="{{ site.Home.RelPermalink }}#projects">项目</a>
-      <a href="{{ "writing/" | relURL }}"{{ if eq .Layout "writing" }} aria-current="page"{{ else if in (slice "reading" "blog") .Section }} aria-current="location"{{ end }}>写作</a>
-    </nav>
+  <header class="site-header">
+    <div class="masthead wrap">
+      <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="郑铭梁的个人主页">zhengads</a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>简介</a>
+        <a href="{{ "research/" | relURL }}"{{ if eq .Section "research" }} aria-current="page"{{ end }}>研究兴趣</a>
+        <a href="{{ "projects/" | relURL }}"{{ if eq .Section "projects" }} aria-current="page"{{ end }}>项目</a>
+        <a href="{{ "blog/" | relURL }}"{{ if and .IsSection (eq .Section "blog") }} aria-current="page"{{ else if in (slice "reading" "blog" "journal") .Section }} aria-current="location"{{ end }} lang="en">Blog</a>
+        <details class="quick-nav">
+          <summary>目录</summary>
+          <ul class="quick-nav-menu">
+            <li><a href="{{ site.Home.RelPermalink }}#intro">个人简介</a></li>
+            <li><a href="{{ site.Home.RelPermalink }}#research">研究兴趣</a></li>
+            <li><a href="{{ site.Home.RelPermalink }}#projects">代表项目</a></li>
+            <li><a href="{{ site.Home.RelPermalink }}#tools">工具与小作品</a></li>
+            <li><a href="{{ site.Home.RelPermalink }}#blog">Blog 概览</a></li>
+            <li><a href="{{ "reading/" | relURL }}">阅读笔记</a></li>
+            <li><a href="{{ "journal/" | relURL }}">日常博客</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
   </header>
   <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
   <footer class="footer wrap">
     <span>{{ site.Title }}</span>
     <div><a href="https://github.com/zhengads">GitHub</a><a href="{{ "index.xml" | relURL }}">RSS 订阅</a></div>
   </footer>
+  <script>
+    const directory = document.querySelector(".quick-nav");
+    document.addEventListener("click", (event) => {
+      if (!directory.open) return;
+      if (event.target.closest(".quick-nav-menu a") || !directory.contains(event.target)) {
+        directory.open = false;
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && directory.open) {
+        directory.open = false;
+        directory.querySelector("summary").focus();
+      }
+    });
+  </script>
 </body>
 </html>

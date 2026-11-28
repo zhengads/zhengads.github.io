@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="inside wrap research-page">
+  <header class="page-head">
+    <a class="crumb" href="{{ site.Home.RelPermalink }}">个人主页</a>
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ partial "research-list.html" (dict "topics" site.Home.Params.research "detailed" true) }}
+</div>
+{{ end }}

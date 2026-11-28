@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="inside wrap projects-page">
+  <header class="page-head">
+    <a class="crumb" href="{{ site.Home.RelPermalink }}">个人主页</a>
+    <h1>{{ .Title }}</h1>
+  </header>
+  <section class="work-section" aria-labelledby="project-title">
+    <div class="section-top"><h2 id="project-title">代表项目</h2><a class="minor-link" href="https://github.com/zhengads?tab=repositories">全部仓库</a></div>
+    {{ partial "project-list.html" site.Home.Params.projects }}
+  </section>
+  {{ partial "tools-section.html" . }}
+</div>
+{{ end }}

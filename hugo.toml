@@ -10,7 +10,7 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
   author = 'Zheng Mingliang'
-  description = '郑铭梁的个人主页。新加坡国立大学 AI for Science 硕士在读，武汉大学药学本科。关注语言模型、智能体协作与评测。'
+  description = '郑铭梁的个人主页。新加坡国立大学 AI for Science 硕士在读，研究化学任务中的智能体与工具共同演化，关注分子生成、上下文学习与化学信息学。'
 
 [outputs]
   home = ['html', 'rss']

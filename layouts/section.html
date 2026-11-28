@@ -1,10 +1,12 @@
 {{ define "main" }}
 <div class="inside wrap">
-  <header class="page-head"><a class="crumb" href="{{ "writing/" | relURL }}">页边手记</a>
+  <header class="page-head"><a class="crumb" href="{{ "blog/" | relURL }}" lang="en">Blog</a>
     <h1>{{ .Title }}</h1><p>{{ .Description }}</p>
   </header>
-  {{ if .RegularPages }}
-  {{ range .RegularPages.ByDate.Reverse.GroupByDate "2006" }}
+  {{ $posts := .RegularPages }}
+  {{ with .Params.entries_from }}{{ $posts = (site.GetPage .).RegularPages }}{{ end }}
+  {{ if $posts }}
+  {{ range $posts.ByDate.Reverse.GroupByDate "2006" }}
   <section class="year"><h2>{{ .Key }}</h2>{{ partial "entries.html" (dict "pages" .Pages "showSection" false) }}</section>
   {{ end }}
   {{ else }}

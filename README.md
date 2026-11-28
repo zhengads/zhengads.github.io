@@ -2,7 +2,7 @@
 
 [打开个人网站](https://zhengads.github.io/)
 
-首页介绍教育背景、研究兴趣和代表项目。编辑 [个人简介和项目](content/_index.md) 即可更新。阅读笔记和博客收录在[页边手记](https://zhengads.github.io/writing/)。
+首页介绍教育背景、研究兴趣和代表项目。编辑 [个人简介、研究兴趣和项目](content/_index.md) 即可同步更新首页和独立栏目。顶部导航可直接打开[研究兴趣](https://zhengads.github.io/research/)、[项目](https://zhengads.github.io/projects/)或 [Blog](https://zhengads.github.io/blog/)。
 
 ## 写一篇文章
 
@@ -26,8 +26,10 @@ hugo server -D
 
 ## 站点素材
 
+首屏是用 ImageGen 为个人主页生成的《蜡笔小新》同人插画，画中小新和小白正看着一本摊开的研究笔记。
+
 MoodCut 方法图截自[项目团队演示](https://github.com/zhengads/MoodCut-dsa4213/releases/tag/Moodcut_presentation)。Comparing SLMs 的困惑度图依据[已公开的测试集结果](https://github.com/zhengads/Comparing-SLMs/blob/2eb6e2df580cb2f4762938373ed6cc508fc7a0a5/reference_results/language_models.csv)绘制。
 
-写作栏目木版画为 Ryūryūkyo Shinsai 的《Books》，19 世纪，大都会艺术博物馆藏，馆方以 CC0 提供图像。[馆藏记录](https://www.metmuseum.org/art/collection/search/54838) · [开放获取政策](https://www.metmuseum.org/hubs/open-access)
+Blog 栏目的木版画为 Ryūryūkyo Shinsai 的《Books》，19 世纪，大都会艺术博物馆藏，馆方以 CC0 提供图像。[馆藏记录](https://www.metmuseum.org/art/collection/search/54838) · [开放获取政策](https://www.metmuseum.org/hubs/open-access)
 
 标题使用 Noto Serif SC 的字形子集，授权随字体附在 [OFL.txt](static/fonts/OFL.txt)。

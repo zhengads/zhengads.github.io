@@ -1,0 +1,11 @@
+{{ range . }}
+<article class="work">
+  <img src="{{ (resources.Get .image).RelPermalink }}" width="432" height="264" class="work-image" alt="{{ .alt }}">
+  <div class="work-copy">
+    <p class="work-type">{{ .context }}</p>
+    <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+    <p>{{ .description }}</p>
+    <div class="work-links">{{ range .links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>
+  </div>
+</article>
+{{ end }}

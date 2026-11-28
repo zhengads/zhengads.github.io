@@ -1,37 +1,30 @@
 {{ define "main" }}
 <div class="profile-home wrap">
-  <section class="bio" aria-labelledby="profile-name">
-    <div class="identity">
-      <h1 id="profile-name">{{ .Params.display_name }}</h1>
-      <p class="latin-name" lang="en">{{ site.Params.author }}</p>
+  <section id="intro" class="bio" aria-labelledby="profile-name">
+    <div class="hero-copy">
+      <div class="identity">
+        <h1 id="profile-name">{{ .Params.display_name }}</h1>
+        <p class="latin-name" lang="en">{{ site.Params.author }}</p>
+      </div>
+      <div class="profile-copy">{{ .Content }}</div>
       <a class="profile-handle" href="https://github.com/zhengads">GitHub @zhengads</a>
     </div>
-    <div class="profile-copy">{{ .Content }}</div>
-  </section>
-  <section id="projects" class="work-section" aria-labelledby="project-title">
-    <div class="section-top"><h2 id="project-title">代表项目</h2><a class="minor-link" href="https://github.com/zhengads?tab=repositories">全部仓库</a></div>
-    {{ range .Params.projects }}
-    <article class="work">
-      <img src="{{ (resources.Get .image).RelPermalink }}" width="432" height="264" class="work-image" alt="{{ .alt }}">
-      <div class="work-copy">
-        <p class="work-type">{{ .context }}</p>
-        <h3><a href="{{ .url }}">{{ .name }}</a></h3>
-        <p>{{ .description }}</p>
-        <div class="work-links">{{ range .links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>
-      </div>
-    </article>
+    {{ with resources.Get "shinchan-notebook.webp" }}
+    <img class="hero-art" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high">
     {{ end }}
   </section>
-  <section class="other-work" aria-labelledby="other-title">
-    <h2 id="other-title">工具与小作品</h2>
-    <ul>
-      <li><a href="https://github.com/zhengads/topconf-research-skills" lang="en">TopConf Research Skills</a><span>和 Codex 一起整理的研究工具，从论文实例中学习怎样提出问题、设计实验、分析结果和写作。</span></li>
-      <li><a href="https://zhengads.github.io/liubai-sudoku/">留白数独</a><span>一个可以逐步查看解题思路的浏览器数独。</span></li>
-    </ul>
+  <section id="research" class="research-section" aria-labelledby="research-title">
+    <div class="section-top"><h2 id="research-title">研究兴趣</h2><a class="minor-link" href="{{ "research/" | relURL }}">展开阅读</a></div>
+    {{ partial "research-list.html" (dict "topics" .Params.research "detailed" false) }}
   </section>
-  <section class="writing-preview" aria-labelledby="writing-title">
-    <div class="section-top"><h2 id="writing-title">写作</h2><a class="minor-link" href="{{ "writing/" | relURL }}">页边手记</a></div>
-    <p>我把对论文和文章的理解放在<a href="{{ "reading/" | relURL }}">阅读笔记</a>里，在<a href="{{ "blog/" | relURL }}">日常博客</a>里记下做项目和生活中的想法。</p>
+  <section id="projects" class="work-section" aria-labelledby="project-title">
+    <div class="section-top"><h2 id="project-title">代表项目</h2><a class="minor-link" href="{{ "projects/" | relURL }}">查看项目</a></div>
+    {{ partial "project-list.html" .Params.projects }}
+  </section>
+  {{ partial "tools-section.html" . }}
+  <section id="blog" class="writing-preview" aria-labelledby="writing-title">
+    <div class="section-top"><h2 id="writing-title" lang="en">Blog</h2><a class="minor-link" href="{{ "blog/" | relURL }}">文章目录</a></div>
+    <p>我把对论文和文章的理解放在<a href="{{ "reading/" | relURL }}">阅读笔记</a>里，在<a href="{{ "journal/" | relURL }}">日常博客</a>里记下做项目和生活中的想法。</p>
     {{ with where site.RegularPages "Section" "in" (slice "reading" "blog") }}
       {{ partial "entries.html" (dict "pages" (first 3 .ByDate.Reverse) "showSection" true) }}
     {{ end }}

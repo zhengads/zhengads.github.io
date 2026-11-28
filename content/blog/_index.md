@@ -1,4 +1,7 @@
 ---
-title: 日常博客
-description: 写做项目时遇到的问题，也写日常生活里想记住的事。
+title: Blog
+description: 郑铭梁的阅读笔记与日常博客。
+layout: writing
+aliases:
+  - /writing/
 ---

@@ -1,0 +1,9 @@
+<div class="research-list">
+  {{ range .topics }}
+  <article class="research-item">
+    {{ if $.detailed }}<h2>{{ .title }}</h2>{{ else }}<h3>{{ .title }}</h3>{{ end }}
+    <p>{{ .summary }}</p>
+    {{ if $.detailed }}{{ with .full }}<p>{{ . }}</p>{{ end }}{{ end }}
+  </article>
+  {{ end }}
+</div>
