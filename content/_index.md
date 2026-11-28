@@ -13,6 +13,15 @@ research:
     summary: 从药学和有机化学出发，我也对分子结构如何影响反应结果感兴趣，尤其是手性催化剂与反应选择性的关系。
     full: 读反应数据时，我想知道，哪些结构差异可能解释产率或对映选择性的变化，哪些变化又来自反应条件。这样的化学问题也是我学习分子表示和机器学习的出发点。
 projects:
+  - name: α-卤代呋喃酮的偶联反应研究
+    context: 武汉大学药学院 · 本科毕业设计
+    image: work/furanone-workflow.webp
+    image_url: /projects/furanone-coupling/#slide-12
+    alt: 高通量实验工作流，依次展示实验设计、实验开展、实验处理和分析检测。
+    url: /projects/furanone-coupling/
+    description: 我用高通量实验筛选了 4 种镍催化剂与 24 种配体的组合，比较了温度和还原剂对偶联反应的影响，并用氢核磁共振谱表征了目标产物。
+    links:
+      - { label: 在线翻阅答辩幻灯片, url: "/projects/furanone-coupling/" }
   - name: MoodCut
     context: 多智能体协作 · 团队课程项目
     image: work/moodcut.webp

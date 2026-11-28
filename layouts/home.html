@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="profile-home wrap">
-  <section id="intro" class="bio" aria-labelledby="profile-name">
+  <section id="intro" class="bio" aria-labelledby="profile-name" tabindex="-1">
     <div class="hero-copy">
       <div class="identity">
         <h1 id="profile-name">{{ .Params.display_name }}</h1>
@@ -13,17 +13,17 @@
     <img class="hero-art" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high">
     {{ end }}
   </section>
-  <section id="research" class="research-section" aria-labelledby="research-title">
-    <div class="section-top"><h2 id="research-title">研究兴趣</h2><a class="minor-link" href="{{ "research/" | relURL }}">展开阅读</a></div>
+  <section id="research" class="research-section" aria-labelledby="research-title" tabindex="-1">
+    <div class="section-top"><h2 id="research-title">研究兴趣</h2><a class="minor-link" href="{{ "research/" | relURL }}">研究兴趣详情</a></div>
     {{ partial "research-list.html" (dict "topics" .Params.research "detailed" false) }}
   </section>
-  <section id="projects" class="work-section" aria-labelledby="project-title">
-    <div class="section-top"><h2 id="project-title">代表项目</h2><a class="minor-link" href="{{ "projects/" | relURL }}">查看项目</a></div>
+  <section id="projects" class="work-section" aria-labelledby="project-title" tabindex="-1">
+    <div class="section-top"><h2 id="project-title">代表项目</h2><a class="minor-link" href="{{ "projects/" | relURL }}">项目总览</a></div>
     {{ partial "project-list.html" .Params.projects }}
   </section>
   {{ partial "tools-section.html" . }}
-  <section id="blog" class="writing-preview" aria-labelledby="writing-title">
-    <div class="section-top"><h2 id="writing-title" lang="en">Blog</h2><a class="minor-link" href="{{ "blog/" | relURL }}">文章目录</a></div>
+  <section id="blog" class="writing-preview" aria-labelledby="writing-title" tabindex="-1">
+    <div class="section-top"><h2 id="writing-title" lang="en">Blog</h2><a class="minor-link" href="{{ "blog/" | relURL }}">Blog 文章目录</a></div>
     <p>我把对论文和文章的理解放在<a href="{{ "reading/" | relURL }}">阅读笔记</a>里，在<a href="{{ "journal/" | relURL }}">日常博客</a>里记下做项目和生活中的想法。</p>
     {{ with where site.RegularPages "Section" "in" (slice "reading" "blog") }}
       {{ partial "entries.html" (dict "pages" (first 3 .ByDate.Reverse) "showSection" true) }}

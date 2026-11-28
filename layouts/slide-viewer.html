@@ -1,0 +1,41 @@
+{{ define "page-head" }}
+  {{ with resources.Get "slide-viewer.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "slide-viewer.js" | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+{{ end }}
+{{ define "main" }}
+{{ $slides := .Params.slides }}
+{{ $folder := "slides/furanone/" | relURL }}
+<article class="deck-page wrap">
+  <header class="deck-heading">
+    <a class="crumb" href="{{ site.Home.RelPermalink }}#projects">返回首页项目</a>
+    <h1>{{ .Title }}</h1>
+    <p>武汉大学药学院 · 本科毕业设计答辩<br class="deck-meta-break"> <span>郑铭梁 · <time datetime="2026-05-18">2026 年 5 月 18 日</time> · {{ len $slides }} 页</span></p>
+  </header>
+  <section class="deck" aria-label="在线幻灯片" data-slide-viewer>
+    <figure class="deck-frame">
+      <img data-slide-image src="{{ $folder }}01.webp" alt="第 1 页，封面" width="2240" height="1260" fetchpriority="high">
+    </figure>
+    <div class="deck-controls" hidden>
+      <p class="deck-caption" data-slide-title>{{ index $slides 0 }}</p>
+      <div class="deck-pager" role="group" aria-label="翻页">
+        <button type="button" data-previous aria-label="上一页" title="上一页"></button>
+        <div class="deck-picker">
+          <span aria-hidden="true"><b data-slide-number>1</b> / {{ len $slides }}</span>
+          <select aria-label="选择幻灯片" title="选择幻灯片" data-slide-select>
+            {{ range $index, $title := $slides }}
+            {{ $number := add $index 1 }}
+            <option value="{{ $number }}" data-src="{{ $folder }}{{ printf "%02d" $number }}.webp" data-title="{{ $title }}">第 {{ $number }} 页 · {{ $title }}</option>
+            {{ end }}
+          </select>
+        </div>
+        <button type="button" data-next aria-label="下一页" title="下一页"></button>
+      </div>
+    </div>
+    <div class="deck-links">
+      <a data-full-size href="{{ $folder }}01.webp">查看本页大图</a>
+      <a href="{{ $folder }}defense.pdf">阅读完整 PDF</a>
+    </div>
+    <span class="deck-announcement" role="status" aria-atomic="true"></span>
+  </section>
+</article>
+{{ end }}

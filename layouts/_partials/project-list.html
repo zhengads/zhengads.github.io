@@ -1,11 +1,18 @@
 {{ range . }}
-<article class="work">
-  <img src="{{ (resources.Get .image).RelPermalink }}" width="432" height="264" class="work-image" alt="{{ .alt }}">
+<article class="work{{ if .image_url }} work-with-figure{{ end }}">
+  <div class="work-media">
+    {{ if .image_url }}<a href="{{ .image_url }}" class="work-preview">{{ end }}
+    {{ $image := resources.Get .image }}
+    <img src="{{ $image.RelPermalink }}"{{ if not (hasSuffix $image.Name ".svg") }} width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }} class="work-image" loading="lazy" alt="{{ .alt }}">
+    {{ if .image_url }}</a>{{ end }}
+  </div>
   <div class="work-copy">
-    <p class="work-type">{{ .context }}</p>
-    <h3><a href="{{ .url }}">{{ .name }}</a></h3>
-    <p>{{ .description }}</p>
-    <div class="work-links">{{ range .links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>
+    <div class="work-head">
+      <h3>{{ if and .links (where .links "url" .url) }}{{ .name }}{{ else }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</h3>
+      <p class="work-type">{{ .context }}</p>
+    </div>
+    <p class="work-description">{{ .description }}</p>
+    {{ with .links }}<div class="work-links">{{ range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>{{ end }}
   </div>
 </article>
 {{ end }}
