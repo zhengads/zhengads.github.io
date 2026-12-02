@@ -13,6 +13,8 @@
 
 可以在开头加一行 `description: "一句话摘要"`，显示在文章列表中。已发表文章可以在 [阅读笔记目录](content/reading) 或 [博客目录](content/blog) 找到并编辑。
 
+给文章加上 `tags: ["RSI"]`，网站就会将它列在 [RSI 标签页](https://zhengads.github.io/tags/rsi/)。同一篇文章可以填写多个标签，新标签会自动出现在[标签索引](https://zhengads.github.io/tags/)中。
+
 ## 本地写作
 
 安装标准版 Hugo 0.170.1，在仓库根目录运行：

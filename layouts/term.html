@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="inside wrap">
+  <header class="page-head">
+    {{ with .Parent }}<a class="crumb" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    <h1>{{ .LinkTitle }}</h1>
+    <p>{{ len .RegularPages }} 篇文章</p>
+  </header>
+  {{ range .RegularPages.ByDate.Reverse.GroupByDate "2006" }}
+  <section class="year"><h2>{{ .Key }}</h2>{{ partial "entries.html" (dict "pages" .Pages "showSection" true "hideTags" true) }}</section>
+  {{ end }}
+</div>
+{{ end }}

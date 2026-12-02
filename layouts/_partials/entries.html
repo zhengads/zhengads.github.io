@@ -2,7 +2,11 @@
   {{ range .pages }}
   <li>
     <span class="entry-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ if $.showSection }}<span>{{ (partial "post-category.html" .).Title }}</span>{{ end }}</span>
-    <div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>
+    <div>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      {{ if not $.hideTags }}{{ partial "tag-links.html" (.GetTerms "tags") }}{{ end }}
+    </div>
   </li>
   {{ end }}
 </ul>

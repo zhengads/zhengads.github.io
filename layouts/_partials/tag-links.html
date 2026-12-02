@@ -1,0 +1,5 @@
+{{ with . }}
+<div class="tag-links">
+  {{ range . }}<a href="{{ .RelPermalink }}" rel="tag"><span aria-hidden="true">#</span>{{ .LinkTitle }}</a>{{ end }}
+</div>
+{{ end }}

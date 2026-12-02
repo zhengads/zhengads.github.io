@@ -5,6 +5,7 @@
     <a class="crumb" href="{{ $category.RelPermalink }}">{{ $category.Title }}</a>
     <h1>{{ .Title }}</h1>
     <p class="post-meta">{{ site.Params.author }}<span class="dot">·</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time></p>
+    {{ partial "tag-links.html" (.GetTerms "tags") }}
     {{ with .Params.source_url }}<div class="source"><span>阅读原文</span><a href="{{ . }}">{{ $.Params.source_title | default . }}</a></div>{{ end }}
   </header>
   <div class="prose">{{ .Content }}</div>

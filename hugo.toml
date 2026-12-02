@@ -3,7 +3,9 @@ title = '郑铭梁 · Zheng Mingliang'
 timeZone = 'Asia/Shanghai'
 defaultContentLanguage = 'zh-cn'
 hasCJKLanguage = true
-disableKinds = ['taxonomy', 'term']
+
+[taxonomies]
+  tag = 'tags'
 
 [languages.zh-cn]
   locale = 'zh-CN'
@@ -15,3 +17,5 @@ disableKinds = ['taxonomy', 'term']
 [outputs]
   home = ['html', 'rss']
   section = ['html']
+  taxonomy = ['html']
+  term = ['html']

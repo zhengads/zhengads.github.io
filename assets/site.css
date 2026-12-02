@@ -153,7 +153,7 @@ main:focus, main [id] { scroll-margin-top: 5.5rem; }
 .writing-head h1, .writing-sections h2, .writing-latest h2 { font-family: "Marginal Serif", var(--serif); font-weight: 600; }
 .writing-head img { display: block; width: 100%; height: auto; }
 .writing-head figcaption { margin-top: .3rem; color: var(--muted); font-size: .8rem; line-height: 1.5; }
-.writing-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; padding: 1.55rem clamp(1rem, 2.4vw, 1.7rem); border: 1px solid var(--rule); border-radius: .45rem; background: var(--surface); }
+.writing-sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding: 1.55rem clamp(1rem, 2.4vw, 1.7rem); border: 1px solid var(--rule); border-radius: .45rem; background: var(--surface); }
 .writing-sections h2 { font-size: 1.23rem; }
 .writing-sections h2 a { text-decoration: none; }
 .writing-sections h2 a:hover { text-decoration: underline; }
@@ -169,6 +169,16 @@ main:focus, main [id] { scroll-margin-top: 5.5rem; }
 .entry-meta { display: flex; flex-direction: column; padding-top: .13rem; color: var(--muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
 .entries h3, .entries p { overflow-wrap: anywhere; }
 .entries p { margin-top: .25rem; }
+.tag-links { display: flex; flex-wrap: wrap; gap: .15rem .8rem; margin-top: .25rem; }
+.tag-links a { display: inline-flex; align-items: center; gap: .18em; min-height: 30px; max-width: 100%; overflow-wrap: anywhere; font-size: .89rem; font-weight: 600; text-decoration: none; }
+.tag-links a:hover, .tag-directory a:hover .tag-name { text-decoration: underline; }
+.tag-links a span, .tag-name span { color: var(--muted); font-weight: 400; }
+.tag-directory { max-width: 42rem; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
+.tag-directory a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; padding: .6rem .2rem; border-top: 1px solid var(--rule); text-decoration: none; }
+.tag-directory a:hover { background: var(--wash); }
+.tag-name { min-width: 0; overflow-wrap: anywhere; font-weight: 650; }
+.tag-name span { margin-right: .25em; }
+.tag-count { flex: none; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .year + .year { margin-top: 1.65rem; }
 .year h2 { margin-bottom: .7rem; }
 .source { margin-top: 1.2rem; padding: .4rem .85rem; border-left: 3px solid #8195aa; background: var(--wash); overflow-wrap: anywhere; }

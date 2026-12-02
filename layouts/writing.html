@@ -8,6 +8,11 @@
     {{ range slice "reading" "journal" }}{{ with site.GetPage . }}
     <section><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p></section>
     {{ end }}{{ end }}
+    {{ with site.GetPage "/tags" }}
+    <section><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Pages }}{{ partial "tag-links.html" (first 4 .ByTitle) }}{{ else }}<p>暂无标签</p>{{ end }}
+    </section>
+    {{ end }}
   </div>
   {{ $posts := where site.RegularPages "Section" "in" (slice "reading" "blog") }}
   {{ with $posts }}
