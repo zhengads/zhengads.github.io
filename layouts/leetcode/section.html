@@ -29,7 +29,32 @@
           <a href="https://leetcode.cn/problems/{{ .slug }}/">力扣原题</a>
           {{ with $note }}<a href="{{ .RelPermalink }}">复习笔记与题解</a>
           {{ else }}
-          {{ $body := printf "---\ntitle: %s\ndescription: %s\nrecall: \"\"\n---\n\n## 解题思路\n\n<!-- 什么条件提示了这个方法？为什么这一步成立？ -->\n\n## 我的想法\n\n<!-- 写下当时的判断、卡住的一步，或一个改变思路的小例子。 -->\n" .title .prompt }}
+          {{ $body := printf `---
+title: %s
+description: %s
+recall: ""
+---
+
+## 我的原思路
+
+<!-- 初稿怎么解决这道题？ -->
+
+## 题解改了哪一步
+
+<!-- 哪些判断可以保留？改动为什么成立？ -->
+
+## 用一个例子检验
+
+<!-- 用同一个输入手推初稿和题解。 -->
+
+## 可直接提交的正确代码
+
+<!-- 贴入完整实现，保留题目要求的类名和方法签名。 -->
+
+~~~python
+
+~~~
+` .title .prompt }}
           <a href="{{ printf "https://github.com/zhengads/zhengads.github.io/new/main/content/leetcode?%s" (querify "filename" (printf "%s.md" .slug) "value" $body) }}">在 GitHub 写笔记</a>
           {{ end }}
         </div>
