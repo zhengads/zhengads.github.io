@@ -17,6 +17,14 @@
 
 ## 本地写作
 
+### 力扣热题 100
+
+打开[百题目录](https://zhengads.github.io/leetcode/)，展开一道题即可查看简短思路及原题。点击该题的「在 GitHub 写笔记」会预填正确的文件名、标题和题意。补上解题依据和自己当时的想法，可按需追加反例或代码。在 `recall` 中写一个下次想先自己回答的问题。提交到 `main` 后，部署会自动将这题加入「已写笔记」，并把写作入口替换为笔记链接。
+
+也可以直接在 [content/leetcode](content/leetcode) 下按力扣题目网址的末段命名 Markdown 文件。例如[三数之和](content/leetcode/3sum.md)对应 `3sum.md`。题单及各题的第一遍提示集中在 [data/hot100.yaml](data/hot100.yaml)。
+
+### 本地预览
+
 安装标准版 Hugo 0.170.1，在仓库根目录运行：
 
 ```sh

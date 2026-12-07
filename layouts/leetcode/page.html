@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="article wrap lc-note">
+  <header class="page-head">
+    <a class="crumb" href="{{ .CurrentSection.RelPermalink }}">力扣热题 100</a>
+    <h1>{{ .Title }}</h1><p>{{ .Description }}</p>
+    <p class="lc-source"><a href="https://leetcode.cn/problems/{{ .File.ContentBaseName }}/">力扣原题</a></p>
+  </header>
+  {{ with .Params.recall }}<section class="lc-recall"><h2>先想一想</h2><p>{{ . }}</p></section>{{ end }}
+  <details class="lc-solution">
+    <summary>展开题解与笔记</summary>
+    <div class="prose">{{ .Content }}</div>
+  </details>
+  <p class="article-back"><a class="quiet-link" href="{{ .CurrentSection.RelPermalink }}">返回百题目录</a></p>
+</article>
+{{ end }}

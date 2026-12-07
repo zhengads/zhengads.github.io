@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ $topics := hugo.Data.hot100 }}
+{{ $notes := .RegularPages.ByTitle }}
+<div class="inside wrap lc-index">
+  <header class="page-head">
+    <a class="crumb" href="{{ site.Home.RelPermalink }}">个人主页</a>
+    <h1>{{ .Title }}</h1><p>{{ .Description }}</p>
+    <p class="lc-source"><a href="https://leetcode.cn/studyplan/top-100-liked/">力扣官方题单</a></p>
+  </header>
+  {{ with $notes }}
+  <section class="lc-notes" aria-labelledby="lc-notes-title">
+    <h2 id="lc-notes-title">已写笔记 <small>{{ len . }} 篇</small></h2>
+    <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  </section>
+  {{ end }}
+  <nav class="lc-topics" aria-label="按题型跳转">
+    {{ range $topics }}<a href="#{{ .name | anchorize }}">{{ .name }}</a>{{ end }}
+  </nav>
+  {{ range $topics }}
+  <section class="lc-topic" id="{{ .name | anchorize }}">
+    <h2>{{ .name }} <small>{{ len .problems }} 题</small></h2>
+    {{ range .problems }}
+    {{ $note := site.GetPage (printf "/leetcode/%s" .slug) }}
+    <details class="lc-problem" id="p{{ .id }}">
+      <summary><span class="lc-id">{{ .id }}</span><span class="lc-label"><strong>{{ .title }}</strong><span>{{ .prompt }}</span></span></summary>
+      <div class="lc-answer">
+        <p>{{ .idea }}</p>
+        <div class="lc-actions">
+          <a href="https://leetcode.cn/problems/{{ .slug }}/">力扣原题</a>
+          {{ with $note }}<a href="{{ .RelPermalink }}">复习笔记与题解</a>
+          {{ else }}
+          {{ $body := printf "---\ntitle: %s\ndescription: %s\nrecall: \"\"\n---\n\n## 解题思路\n\n<!-- 什么条件提示了这个方法？为什么这一步成立？ -->\n\n## 我的想法\n\n<!-- 写下当时的判断、卡住的一步，或一个改变思路的小例子。 -->\n" .title .prompt }}
+          <a href="{{ printf "https://github.com/zhengads/zhengads.github.io/new/main/content/leetcode?%s" (querify "filename" (printf "%s.md" .slug) "value" $body) }}">在 GitHub 写笔记</a>
+          {{ end }}
+        </div>
+      </div>
+    </details>
+    {{ end }}
+  </section>
+  {{ end }}
+</div>
+{{ end }}

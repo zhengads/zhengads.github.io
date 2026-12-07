@@ -197,6 +197,33 @@ main:focus, main [id] { scroll-margin-top: 5.5rem; }
 .prose td, .prose th { padding: .4em .7em; border: 1px solid var(--rule); }
 .article-back { margin-top: 2.5rem; }
 
+.lc-index { max-width: 47rem; }
+.lc-source { margin-top: .65rem; font-size: .9rem; }
+.lc-notes, .lc-recall { border-left: 3px solid var(--link); background: var(--wash); padding: .85rem 1.1rem; }
+.lc-notes h2, .lc-recall h2 { font-size: 1.08rem; }
+.lc-notes ul, .lc-topics, .lc-actions { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.lc-notes ul { list-style: none; padding: 0; margin-top: .35rem; }
+.lc-index small { color: var(--muted); font-size: .83rem; font-weight: 400; margin-left: .3rem; }
+.lc-topics { margin: 1.35rem 0 2rem; }
+.lc-topics a { padding-block: .2rem; }
+.lc-topic { margin-block: 2rem; scroll-margin-top: 6.5rem; }
+.lc-topic h2 { margin-bottom: .55rem; }
+.lc-problem, .lc-solution { border-bottom: 1px solid var(--rule); }
+.lc-problem summary, .lc-solution summary { padding: .8rem .15rem; cursor: pointer; color: var(--link); }
+.lc-problem summary::marker, .lc-solution summary::marker { font-size: .85em; }
+.lc-id { display: inline-block; min-width: 3rem; padding-left: .35rem; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.lc-label { display: inline-block; width: calc(100% - 5rem); vertical-align: top; }
+.lc-label strong, .lc-label span { display: block; }
+.lc-label strong { color: var(--ink); }
+.lc-label span { margin-top: .12rem; color: var(--muted); font-size: .92rem; }
+.lc-answer { padding: .15rem 1rem 1rem; }
+.lc-actions { margin-top: .45rem; font-size: .92rem; }
+.lc-recall p { margin-top: .35rem; }
+.lc-solution { margin-top: 1rem; border-top: 1px solid var(--rule); }
+.lc-solution summary { font-weight: 650; }
+.lc-solution .prose { padding-bottom: 1.3rem; }
+.lc-solution .prose > :first-child { margin-top: .6rem; }
+
 @media (max-width: 49rem) {
   .wrap { width: calc(100% - 2.5rem); }
   .bio { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.6rem; padding-block: 2.25rem; }
