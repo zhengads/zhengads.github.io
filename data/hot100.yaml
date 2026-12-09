@@ -376,7 +376,7 @@
     title: 字符串解码
     slug: decode-string
     prompt: 解码带有数字和嵌套方括号的重复字符串。
-    idea: 累积多位重复次数。遇到左括号时把外层字符串和次数压栈，再从空串处理内层。遇到右括号时弹栈拼回重复后的结果。
+    idea: 把每层看作一道填空题。遇到左括号，先把前缀和次数压栈，再把当前字符串清空、次数归零。遇到右括号，取回这两项，按 current = prefix + current * repeat 合并。
   - id: 739
     title: 每日温度
     slug: daily-temperatures
